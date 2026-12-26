@@ -85,13 +85,21 @@ export function StockEntry() {
   const handleOpen = () => {
     setFormData(emptyForm());
     setSelectedProductDetails(null);
+    setPendingEntries([]);
     setIsOpen(true);
   };
 
   const handleProductChange = async (productId: string) => {
     const product = products.find(p => p._id === productId);
     setSelectedProductDetails(product);
-    setFormData({ ...formData, product: productId, partialSets: [], expectedSets: 0, totalSets: 0 });
+    setFormData((prev: any) => ({
+      ...prev,
+      product: productId,
+      partialSets: [],
+      expectedSets: 0,
+      totalSets: 0,
+      linkedPendingEntryId: ""
+    }));
     setPendingEntries([]);
     if (!productId) return;
     setLoadingPending(true);
@@ -273,7 +281,7 @@ export function StockEntry() {
         />
       </div>
 
-      <Dialog open={isOpen} onOpenChange={(o) => { if (!o) { setFormData(emptyForm()); setSelectedProductDetails(null); } setIsOpen(o); }}>
+      <Dialog open={isOpen} onOpenChange={(o) => { if (!o) { setFormData(emptyForm()); setSelectedProductDetails(null); setPendingEntries([]); } setIsOpen(o); }}>
         <DialogContent className="sm:max-w-[650px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Stock In</DialogTitle>
